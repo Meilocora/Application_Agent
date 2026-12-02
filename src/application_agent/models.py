@@ -125,7 +125,7 @@ class JobMatch(BaseModel):
     score: int = Field(ge=0, le=100, description="Overall fit from 0 to 100.")
     verdict: Literal["very good", "good", "medium", "weak"]
     fits_employment_type: bool = Field(
-        description="Whether the posting is the employment type the candidate is looking for."
+        description="Whether the posting is the employment type the candidate is looking for. Bullet points only."
     )
     summary: str = Field(description="2-3 sentences on why this job fits or not.")
     matching_skills: list[str]
@@ -133,7 +133,7 @@ class JobMatch(BaseModel):
     selling_points: list[str] = Field(
         description="Concrete facts from the profile that should be highlighted in a cover letter."
     )
-    red_flags: list[str] = Field(description="E.g. seniority mismatch, language, unwanted tasks.")
+    red_flags: list[str] = Field(description="E.g. seniority mismatch, language, unwanted tasks. Bullet points only.")
 
 
 class ScoredJob(BaseModel):
@@ -154,7 +154,7 @@ class CoverLetter(BaseModel):
 
     subject: str = Field(description="Subject line, e.g. 'Bewerbung als Werkstudent Softwareentwicklung'.")
     salutation: str = Field(description="Use the contact person's name if the posting names one.")
-    paragraphs: list[str] = Field(description="3-5 paragraphs of body text.")
+    paragraphs: list[str] = Field(description="3-4 short paragraphs, together at most 250 words.")
     closing: str = Field(description="Only the closing formula, e.g. 'Mit freundlichen Grüßen' - no name.")
 
     # Convert the cover letter to plain text with sections separated by double newlines.

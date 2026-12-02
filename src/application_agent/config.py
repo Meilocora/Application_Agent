@@ -17,6 +17,13 @@ WRITER_MODEL = os.getenv("APP_WRITER_MODEL", "gpt-5.5")
 # Each cover letter draft is reviewed; at most this many revisions follow.
 MAX_REVISIONS = int(os.getenv("APP_MAX_REVISIONS", "2"))
 
+# USD per 1M tokens: (input, cached input, output). Prices change - check
+# https://openai.com/api/pricing and add an entry when you switch models via APP_*_MODEL.
+MODEL_PRICES: dict[str, tuple[float, float, float]] = {
+    "gpt-5.4-mini": (0.75, 0.075, 4.50),
+    "gpt-5.5": (5.00, 0.50, 30.00),
+}
+
 # Optional: without it, commute times are skipped.
 GOOGLE_MAPS_API_KEY = os.getenv("GOOGLE_MAPS_API_KEY", "")
 
@@ -32,3 +39,6 @@ DB_PATH = DATA_DIR / "jobs.db"
 EXCEL_PATH = DATA_DIR / "jobs.xlsx"
 # Cover letters and search reports (.docx).
 OUTPUT_DIR = DATA_DIR / "output"
+
+# Port of the local web UI (uv run application-ui).
+UI_PORT = int(os.getenv("APP_UI_PORT", "8080"))

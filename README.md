@@ -17,7 +17,8 @@ You put your CV into a folder, answer a few setup questions once, and get:
 - a **Word report** of each search run: score, summary, matching and missing skills, red flags
   and the direct link to apply,
 - an **Excel overview** of all postings found so far, with your application status,
-- **cover letters as Word files**, written and fact-checked by two agents.
+- **cover letters as Word files**, written and fact-checked by two agents,
+- a **local web UI** to run all of this and keep track of your applications.
 
 ## How it works
 
@@ -106,6 +107,7 @@ Put your documents into `data/profile/` - CV, job references, project descriptio
 ## Usage
 
 ```bash
+uv run application-ui                          # web UI on http://127.0.0.1:8080
 uv run application-agent                       # search; the first run asks the setup questions
 uv run application-agent setup                 # change your preferences
 uv run cover-letter <ID>                       # write a cover letter for a posting
@@ -114,6 +116,14 @@ uv run job-status <ID> applied                 # new | applied | interview | rej
 
 Copy the `<ID>` from the Excel file, the Word report or the console. Without arguments,
 `cover-letter` and `job-status` ask for them.
+
+### Web UI
+
+`uv run application-ui` opens the app in your browser: start a search, filter and sort all stored
+postings, read each assessment, change the status, and write a cover letter and download it.
+
+The setup questions are still asked in the terminal, so run `uv run application-agent setup` once
+first. The UI has no login: it only listens on `127.0.0.1`, so don't expose the port.
 
 ### Output
 
@@ -141,6 +151,7 @@ All settings are environment variables, see [.env.example](.env.example).
 | `APP_MAX_PARALLEL_MATCHES` | `4` | Assessments running at the same time. |
 | `APP_DATA_DIR` | `data` | Database, Excel, Word files, preferences. |
 | `APP_PROFILE_DIR` | `data/profile` | Your documents. |
+| `APP_UI_PORT` | `8080` | Port of the web UI. |
 
 ## Development
 
@@ -172,7 +183,9 @@ some packages than for others:
 
 ```
 src/application_agent/
-├── __init__.py        # CLI commands and the search workflow
+├── __init__.py        # CLI commands
+├── ui.py              # local web UI (NiceGUI)
+├── search.py          # the job search workflow
 ├── job_agents.py      # agent definitions and their instructions
 ├── tools.py           # function tools the agents can call
 ├── context.py         # run context shared by the tools
@@ -193,10 +206,9 @@ tests/                 # pytest tests
 
 ## Roadmap
 
-- Web UI (Gradio) with password protection
+- Password protection for the web UI, so it can be hosted
 - More job boards
 - Guardrails for agent inputs and outputs
-- Cost tracking per workflow
 
 ## Data sources
 

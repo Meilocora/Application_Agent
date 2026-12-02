@@ -7,6 +7,7 @@ from agents import Runner
 from application_agent.arbeitsagentur import fetch_details
 from application_agent.commute import compute_commutes
 from application_agent.config import MAX_PARALLEL_MATCHES
+from application_agent.costs import record_usage
 from application_agent.job_agents import job_matcher
 from application_agent.models import (
     CandidateProfile,
@@ -52,6 +53,7 @@ async def match_job(
 ) -> ScoredJob:
     detailed_job = await fetch_details(job)
     result = await Runner.run(job_matcher, _build_input(profile, preferences, detailed_job, commute))
+    record_usage(result)
     match: JobMatch = result.final_output
     return ScoredJob(job=detailed_job, match=match, commute_minutes=commute)
 

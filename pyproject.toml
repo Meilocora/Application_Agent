@@ -11,6 +11,7 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "httpx>=0.28.1",
+    "nicegui>=3.19.0",
     "openai-agents>=0.24.0",
     "openpyxl>=3.1.5",
     "pydantic>=2.14.1",
@@ -24,6 +25,7 @@ dependencies = [
 application-agent = "application_agent:main"
 cover-letter = "application_agent:cover_letter_main"
 job-status = "application_agent:job_status_main"
+application-ui = "application_agent.ui:main"
 
 [build-system]
 requires = ["uv_build>=0.13.1,<0.14.0"]
@@ -55,7 +57,9 @@ testpaths = ["tests"]
 asyncio_mode = "auto"
 markers = ["live: calls the real Arbeitsagentur API - run explicitly with `uv run pytest -m live`"]
 # Live tests are skipped by default: they need internet and depend on today's job ads.
-addopts = "-m 'not live'"
+addopts = "-m 'not live' -p nicegui.testing.user_plugin"
+# The UI tests register the page themselves, there is no NiceGUI main file to run.
+main_file = ""
 
 [tool.coverage.run]
 source = ["application_agent"]

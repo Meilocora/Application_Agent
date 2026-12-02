@@ -32,6 +32,5 @@ Thumbs.db
 # --- Claude Code: personal settings (shared project settings stay tracked) --
 .claude/settings.local.json
 
-# --- Gradio (upcoming UI) --------------------------------------------------
-.gradio/
-flagged/
+# --- NiceGUI (web UI) ------------------------------------------------------
+.nicegui/

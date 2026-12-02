@@ -1,28 +1,24 @@
 import asyncio
 import sys
 
-from agents import Runner, trace
-
 from application_agent.commute import BICYCLE_WARNING
-from application_agent.context import JobSearchContext
-from application_agent.documents import save_cover_letter, save_search_report
+from application_agent.costs import track_costs
+from application_agent.documents import save_cover_letter
 from application_agent.export import export_excel
-from application_agent.job_agents import job_scout
 from application_agent.letters import write_cover_letter
-from application_agent.matching import match_jobs
-from application_agent.models import JobStatus, SearchResult, TravelMode
+from application_agent.models import JobStatus, TravelMode
 from application_agent.preferences import ensure_home_coordinates, load_preferences, run_setup
 from application_agent.profile import get_profile
-from application_agent.storage import load_jobs, save_jobs, set_status
+from application_agent.search import run_job_search
+from application_agent.storage import load_jobs, set_status
 
-# TODO: Tests
-# TODO: KPIs for evaluating workflows
-# TODO: Evals, Costs, Latency
-# TODO: Monitoring
+# TODO: Increase Testcoverage
+# TODO: Evals
+# TODO: Connect more APIs (Arbeit Now, Adzuna)
 
-# TODO: Connect more APIs
+# TODO: Additional statistics for the user (e.g. reoccuring missing key skills for positions)
 
-# TODO: Gradio UI with password security or comparable
+# TODO: Password protection for the web UI, before it is hosted anywhere
 # TODO: Guardrails
 
 # TODO: Search for usefull infos about the company (e.g. impact for a future career, chances for writing a masters thesis)
@@ -37,28 +33,8 @@ async def run(force_setup: bool) -> None:
     preferences = ensure_home_coordinates(preferences)
     print(f"Looking for: {preferences.employment_type} | {', '.join(preferences.target_roles)}\n")
 
-    # One trace for the whole workflow instead of one per agent run.
-    with trace("Job search"):
-        context = JobSearchContext(profile=profile, preferences=preferences)
-        result = await Runner.run(job_scout, "Find matching jobs for me.", context=context)
-        search: SearchResult = result.final_output
-        print(f"Strategy: {search.strategy}")
-
-        # Drop ids the model may have invented - never trust LLM output blindly.
-        shortlist = [context.postings[pick.job_id] for pick in search.picks if pick.job_id in context.postings]
-        # Postings assessed in an earlier run are taken from the database instead of paying
-        # for a new assessment. Their status (e.g. "applied") is kept.
-        known = {stored.scored.job.id: stored.scored for stored in load_jobs([job.id for job in shortlist])}
-        to_assess = [job for job in shortlist if job.id not in known]
-        print(
-            f"{len(context.postings)} postings found, {len(shortlist)} shortlisted "
-            f"({len(known)} already assessed earlier). Assessing ...\n"
-        )
-
-        new_jobs = await match_jobs(profile, preferences, to_assess)
-
-    save_jobs(new_jobs)
-    scored_jobs = sorted([*new_jobs, *known.values()], key=lambda s: s.match.score, reverse=True)
+    outcome = await run_job_search(profile, preferences)
+    scored_jobs = outcome.scored_jobs
 
     for number, scored in enumerate(scored_jobs, start=1):
         job, match = scored.job, scored.match
@@ -79,9 +55,8 @@ async def run(force_setup: bool) -> None:
     if TravelMode.BICYCLE in preferences.travel_modes:
         print(f"Note: {BICYCLE_WARNING}")
 
-    if scored_jobs:
-        new_ids = {scored.job.id for scored in new_jobs}
-        print(f"Report of this search: {save_search_report(scored_jobs, new_ids, search.strategy, preferences)}")
+    if outcome.report_path:
+        print(f"Report of this search: {outcome.report_path}")
     _update_excel()
     print("Write a cover letter with: uv run cover-letter <ID>")
     print("Change the status with:    uv run job-status <ID> applied")
@@ -126,7 +101,9 @@ async def run_cover_letter(job_id: str) -> None:
 def main() -> None:
     # `uv run application-agent setup` re-runs the setup questions.
     force_setup = len(sys.argv) > 1 and sys.argv[1] == "setup"
-    asyncio.run(run(force_setup))
+    with track_costs() as costs:
+        asyncio.run(run(force_setup))
+    print(costs.summary())
 
 
 def _argument(index: int, prompt: str) -> str:
@@ -139,7 +116,9 @@ def _argument(index: int, prompt: str) -> str:
 def cover_letter_main() -> None:
     # `uv run cover-letter <ID>`, or without an ID to be asked for it.
     job_id = _argument(1, "Job ID (from the Excel file): ")
-    asyncio.run(run_cover_letter(job_id))
+    with track_costs() as costs:
+        asyncio.run(run_cover_letter(job_id))
+    print(costs.summary())
 
 
 def job_status_main() -> None:

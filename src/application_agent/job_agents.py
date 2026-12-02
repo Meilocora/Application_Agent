@@ -79,7 +79,9 @@ letter_writer = Agent(
     instructions=(
         "You write convincing, individual cover letters. Rules:\n"
         "- Write in the language of the job posting (usually German), using the formal 'Sie'.\n"
-        "- At most ~350 words, 3-5 paragraphs. No empty phrases like 'hiermit bewerbe ich mich'.\n"
+        "- The letter must fit on one page: at most 250 words of body text in 3-4 short paragraphs. "
+        "Focus on the two or three strongest points instead of covering everything. "
+        "No empty phrases like 'hiermit bewerbe ich mich'.\n"
         "- Open with a concrete reference to the company or the role.\n"
         "- Back every strength with a concrete example from the profile (project, result, number).\n"
         "- NEVER invent experience, degrees or skills that are not in the profile. If a requirement "
@@ -103,7 +105,9 @@ letter_reviewer = Agent(
         "are NOT factual statements; cautious summaries of strengths derivable from the profile "
         "are fine.\n"
         "2. Fit: does the letter address the most important requirements of the posting?\n"
-        "3. Style: empty phrases, length, spelling, grammar. Also there must be no hyphens, colons or semicolons"
+        "3. Length: the body text must not exceed 250 words in at most 4 paragraphs, so the letter "
+        "fits on one page. If it is longer, do not approve it and say what to cut.\n"
+        "4. Style: empty phrases, spelling, grammar. Also there must be no hyphens, colons or semicolons"
         " or other pecularities, that make is obvious that the text is not naturally written.\n"
         "Write the feedback in English."
     ),

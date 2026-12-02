@@ -14,6 +14,7 @@ from docx.table import Table
 from pypdf import PdfReader
 
 from application_agent.config import DATA_DIR, PROFILE_DIR
+from application_agent.costs import record_usage
 from application_agent.job_agents import profile_extractor
 from application_agent.models import CandidateProfile
 
@@ -83,6 +84,7 @@ async def get_profile(force_refresh: bool = False) -> CandidateProfile:
 
     # If cache is missing or outdated, extract profile from documents
     result = await Runner.run(profile_extractor, documents)
+    record_usage(result)
     profile: CandidateProfile = result.final_output
 
     CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)

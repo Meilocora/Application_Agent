@@ -81,7 +81,7 @@ async def test_job_without_coordinates_does_not_shift_the_mapping(respx_mock):
     assert result == {"a": {TravelMode.TRANSIT: 5}, "b": {TravelMode.TRANSIT: 15}}
     assert len(json.loads(route_mock.calls.last.request.content)["destinations"]) == 2
 
-
+ 
 async def test_jobs_without_route_get_no_minutes(respx_mock):
     no_duration = {"originIndex": 0, "destinationIndex": 1, "condition": "ROUTE_EXISTS"}
     respx_mock.post(ROUTE_MATRIX_URL).respond(json=[route(0, 600, condition="ROUTE_NOT_FOUND"), no_duration])
