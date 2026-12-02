@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Coverage for src/application_agent/search.py: 100%</title>
+    <link rel="icon" sizes="32x32" href="favicon_32_cb_c827f16f.png">
+    <link rel="stylesheet" href="style_cb_4667309f.css" type="text/css">
+    <script src="coverage_html_cb_54cfdca1.js" defer></script>
+</head>
+<body class="pyfile">
+<header>
+    <div class="content">
+        <h1>
+            <span class="text">Coverage for </span><b>src<span class="sep">/</span>application_agent<span class="sep">/</span>search.py</b>:
+            <span class="pc_cov">100%</span>
+        </h1>
+        <aside id="help_panel_wrapper">
+            <input id="help_panel_state" type="checkbox">
+            <label for="help_panel_state">
+                <img id="keyboard_icon" src="keybd_closed_cb_900cfef5.png" alt="Show/hide keyboard shortcuts">
+            </label>
+            <div id="help_panel">
+                <p class="legend">Shortcuts on this page</p>
+                <div class="keyhelp">
+                    <p>
+                        <kbd>r</kbd>
+                        <kbd>m</kbd>
+                        <kbd>x</kbd>
+                        &nbsp; toggle line displays
+                    </p>
+                    <p>
+                        <kbd>j</kbd>
+                        <kbd>k</kbd>
+                        &nbsp; next/prev highlighted chunk
+                    </p>
+                    <p>
+                        <kbd>0</kbd> &nbsp; (zero) top of page
+                    </p>
+                    <p>
+                        <kbd>1</kbd> &nbsp; (one) first highlighted chunk
+                    </p>
+                    <p>
+                        <kbd>[</kbd>
+                        <kbd>]</kbd>
+                        &nbsp; prev/next file
+                    </p>
+                    <p>
+                        <kbd>u</kbd> &nbsp; up to the index
+                    </p>
+                    <p>
+                        <kbd>?</kbd> &nbsp; show/hide this help
+                    </p>
+                </div>
+            </div>
+        </aside>
+        <h2>
+            <span class="text">30 statements &nbsp;</span>
+            <button type="button" class="run button_toggle_run" value="run" data-shortcut="r" title="Toggle lines run">30<span class="text"> run</span></button>
+            <button type="button" class="mis show_mis button_toggle_mis" value="mis" data-shortcut="m" title="Toggle lines missing">0<span class="text"> missing</span></button>
+            <button type="button" class="exc show_exc button_toggle_exc" value="exc" data-shortcut="x" title="Toggle lines excluded">0<span class="text"> excluded</span></button>
+        </h2>
+        <p class="text">
+            <a id="prevFileLink" class="nav" href="z_77571efe2a1b7f98_profile_py.html">&#xab; prev</a> &nbsp; &nbsp;
+            <a id="indexLink" class="nav" href="index.html">&Hat; index</a> &nbsp; &nbsp;
+            <a id="nextFileLink" class="nav" href="z_77571efe2a1b7f98_storage_py.html">&#xbb; next</a>
+            &nbsp; &nbsp; &nbsp;
+            <a class="nav" href="https://coverage.readthedocs.io/en/7.17.5">coverage.py v7.17.5</a>,
+            created at 2026-12-02 17:17 +0000
+        </p>
+        <aside class="hidden">
+            <button type="button" class="button_next_chunk" data-shortcut="j"></button>
+            <button type="button" class="button_prev_chunk" data-shortcut="k"></button>
+            <button type="button" class="button_top_of_page" data-shortcut="0"></button>
+            <button type="button" class="button_first_chunk" data-shortcut="1"></button>
+            <button type="button" class="button_prev_file" data-shortcut="["></button>
+            <button type="button" class="button_next_file" data-shortcut="]"></button>
+            <button type="button" class="button_to_index" data-shortcut="u"></button>
+            <button type="button" class="button_show_hide_help" data-shortcut="?"></button>
+        </aside>
+    </div>
+</header>
+<main id="source">
+    <p class="pln"><span class="n"><a id="t1" href="#t1">1</a></span><span class="t"><span class="str">&quot;&quot;&quot;The job search workflow, independent of how the result is shown (console or web UI).&quot;&quot;&quot;</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t2" href="#t2">2</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t3" href="#t3">3</a></span><span class="t"><span class="key">from</span> <span class="nam">collections</span><span class="op">.</span><span class="nam">abc</span> <span class="key">import</span> <span class="nam">Callable</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t4" href="#t4">4</a></span><span class="t"><span class="key">from</span> <span class="nam">dataclasses</span> <span class="key">import</span> <span class="nam">dataclass</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t5" href="#t5">5</a></span><span class="t"><span class="key">from</span> <span class="nam">pathlib</span> <span class="key">import</span> <span class="nam">Path</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t6" href="#t6">6</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t7" href="#t7">7</a></span><span class="t"><span class="key">from</span> <span class="nam">agents</span> <span class="key">import</span> <span class="nam">Runner</span><span class="op">,</span> <span class="nam">trace</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t8" href="#t8">8</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t9" href="#t9">9</a></span><span class="t"><span class="key">from</span> <span class="nam">application_agent</span><span class="op">.</span><span class="nam">context</span> <span class="key">import</span> <span class="nam">JobSearchContext</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t10" href="#t10">10</a></span><span class="t"><span class="key">from</span> <span class="nam">application_agent</span><span class="op">.</span><span class="nam">costs</span> <span class="key">import</span> <span class="nam">record_usage</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t11" href="#t11">11</a></span><span class="t"><span class="key">from</span> <span class="nam">application_agent</span><span class="op">.</span><span class="nam">documents</span> <span class="key">import</span> <span class="nam">save_search_report</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t12" href="#t12">12</a></span><span class="t"><span class="key">from</span> <span class="nam">application_agent</span><span class="op">.</span><span class="nam">job_agents</span> <span class="key">import</span> <span class="nam">job_scout</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t13" href="#t13">13</a></span><span class="t"><span class="key">from</span> <span class="nam">application_agent</span><span class="op">.</span><span class="nam">matching</span> <span class="key">import</span> <span class="nam">match_jobs</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t14" href="#t14">14</a></span><span class="t"><span class="key">from</span> <span class="nam">application_agent</span><span class="op">.</span><span class="nam">models</span> <span class="key">import</span> <span class="nam">CandidateProfile</span><span class="op">,</span> <span class="nam">ScoredJob</span><span class="op">,</span> <span class="nam">SearchPreferences</span><span class="op">,</span> <span class="nam">SearchResult</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t15" href="#t15">15</a></span><span class="t"><span class="key">from</span> <span class="nam">application_agent</span><span class="op">.</span><span class="nam">storage</span> <span class="key">import</span> <span class="nam">load_jobs</span><span class="op">,</span> <span class="nam">save_jobs</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t16" href="#t16">16</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t17" href="#t17">17</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t18" href="#t18">18</a></span><span class="t"><span class="op">@</span><span class="nam">dataclass</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t19" href="#t19">19</a></span><span class="t"><span class="key">class</span> <span class="nam">SearchOutcome</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t20" href="#t20">20</a></span><span class="t">    <span class="nam">scored_jobs</span><span class="op">:</span> <span class="nam">list</span><span class="op">[</span><span class="nam">ScoredJob</span><span class="op">]</span>  <span class="com"># best first</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t21" href="#t21">21</a></span><span class="t">    <span class="nam">new_ids</span><span class="op">:</span> <span class="nam">set</span><span class="op">[</span><span class="nam">str</span><span class="op">]</span>  <span class="com"># postings assessed in this run, the others were already in the database</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t22" href="#t22">22</a></span><span class="t">    <span class="nam">strategy</span><span class="op">:</span> <span class="nam">str</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t23" href="#t23">23</a></span><span class="t">    <span class="nam">failed</span><span class="op">:</span> <span class="nam">int</span>  <span class="com"># shortlisted postings that could not be assessed</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t24" href="#t24">24</a></span><span class="t">    <span class="nam">report_path</span><span class="op">:</span> <span class="nam">Path</span> <span class="op">|</span> <span class="key">None</span>  <span class="com"># None if nothing was found</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t25" href="#t25">25</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t26" href="#t26">26</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t27" href="#t27">27</a></span><span class="t"><span class="key">async</span> <span class="key">def</span> <span class="nam">run_job_search</span><span class="op">(</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run run2"><span class="n"><a id="t28" href="#t28">28</a></span><span class="t">    <span class="nam">profile</span><span class="op">:</span> <span class="nam">CandidateProfile</span><span class="op">,</span> <span class="nam">preferences</span><span class="op">:</span> <span class="nam">SearchPreferences</span><span class="op">,</span> <span class="nam">progress</span><span class="op">:</span> <span class="nam">Callable</span><span class="op">[</span><span class="op">[</span><span class="nam">str</span><span class="op">]</span><span class="op">,</span> <span class="nam">object</span><span class="op">]</span> <span class="op">=</span> <span class="nam">print</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run run2"><span class="n"><a id="t29" href="#t29">29</a></span><span class="t"><span class="op">)</span> <span class="op">-&gt;</span> <span class="nam">SearchOutcome</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t30" href="#t30">30</a></span><span class="t">    <span class="str">&quot;&quot;&quot;Search, assess the new postings and store them. ``progress`` receives status messages.&quot;&quot;&quot;</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t31" href="#t31">31</a></span><span class="t">    <span class="com"># One trace for the whole workflow instead of one per agent run.</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t32" href="#t32">32</a></span><span class="t">    <span class="key">with</span> <span class="nam">trace</span><span class="op">(</span><span class="str">&quot;Job search&quot;</span><span class="op">)</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t33" href="#t33">33</a></span><span class="t">        <span class="nam">context</span> <span class="op">=</span> <span class="nam">JobSearchContext</span><span class="op">(</span><span class="nam">profile</span><span class="op">=</span><span class="nam">profile</span><span class="op">,</span> <span class="nam">preferences</span><span class="op">=</span><span class="nam">preferences</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t34" href="#t34">34</a></span><span class="t">        <span class="nam">result</span> <span class="op">=</span> <span class="key">await</span> <span class="nam">Runner</span><span class="op">.</span><span class="nam">run</span><span class="op">(</span><span class="nam">job_scout</span><span class="op">,</span> <span class="str">&quot;Find matching jobs for me.&quot;</span><span class="op">,</span> <span class="nam">context</span><span class="op">=</span><span class="nam">context</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t35" href="#t35">35</a></span><span class="t">        <span class="nam">record_usage</span><span class="op">(</span><span class="nam">result</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t36" href="#t36">36</a></span><span class="t">        <span class="nam">search</span><span class="op">:</span> <span class="nam">SearchResult</span> <span class="op">=</span> <span class="nam">result</span><span class="op">.</span><span class="nam">final_output</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t37" href="#t37">37</a></span><span class="t">        <span class="nam">progress</span><span class="op">(</span><span class="fst">f&quot;</span><span class="fst">Strategy: </span><span class="op">{</span><span class="nam">search</span><span class="op">.</span><span class="nam">strategy</span><span class="op">}</span><span class="fst">&quot;</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t38" href="#t38">38</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t39" href="#t39">39</a></span><span class="t">        <span class="com"># Drop ids the model may have invented - never trust LLM output blindly.</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t40" href="#t40">40</a></span><span class="t">        <span class="nam">shortlist</span> <span class="op">=</span> <span class="op">[</span><span class="nam">context</span><span class="op">.</span><span class="nam">postings</span><span class="op">[</span><span class="nam">pick</span><span class="op">.</span><span class="nam">job_id</span><span class="op">]</span> <span class="key">for</span> <span class="nam">pick</span> <span class="key">in</span> <span class="nam">search</span><span class="op">.</span><span class="nam">picks</span> <span class="key">if</span> <span class="nam">pick</span><span class="op">.</span><span class="nam">job_id</span> <span class="key">in</span> <span class="nam">context</span><span class="op">.</span><span class="nam">postings</span><span class="op">]</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t41" href="#t41">41</a></span><span class="t">        <span class="com"># Postings assessed in an earlier run are taken from the database instead of paying</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t42" href="#t42">42</a></span><span class="t">        <span class="com"># for a new assessment. Their status (e.g. &quot;applied&quot;) is kept.</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t43" href="#t43">43</a></span><span class="t">        <span class="nam">known</span> <span class="op">=</span> <span class="op">{</span><span class="nam">stored</span><span class="op">.</span><span class="nam">scored</span><span class="op">.</span><span class="nam">job</span><span class="op">.</span><span class="nam">id</span><span class="op">:</span> <span class="nam">stored</span><span class="op">.</span><span class="nam">scored</span> <span class="key">for</span> <span class="nam">stored</span> <span class="key">in</span> <span class="nam">load_jobs</span><span class="op">(</span><span class="op">[</span><span class="nam">job</span><span class="op">.</span><span class="nam">id</span> <span class="key">for</span> <span class="nam">job</span> <span class="key">in</span> <span class="nam">shortlist</span><span class="op">]</span><span class="op">)</span><span class="op">}</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t44" href="#t44">44</a></span><span class="t">        <span class="nam">to_assess</span> <span class="op">=</span> <span class="op">[</span><span class="nam">job</span> <span class="key">for</span> <span class="nam">job</span> <span class="key">in</span> <span class="nam">shortlist</span> <span class="key">if</span> <span class="nam">job</span><span class="op">.</span><span class="nam">id</span> <span class="key">not</span> <span class="key">in</span> <span class="nam">known</span><span class="op">]</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t45" href="#t45">45</a></span><span class="t">        <span class="nam">progress</span><span class="op">(</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run run2"><span class="n"><a id="t46" href="#t46">46</a></span><span class="t">            <span class="fst">f&quot;</span><span class="op">{</span><span class="nam">len</span><span class="op">(</span><span class="nam">context</span><span class="op">.</span><span class="nam">postings</span><span class="op">)</span><span class="op">}</span><span class="fst"> postings found, </span><span class="op">{</span><span class="nam">len</span><span class="op">(</span><span class="nam">shortlist</span><span class="op">)</span><span class="op">}</span><span class="fst"> shortlisted </span><span class="fst">&quot;</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run run2"><span class="n"><a id="t47" href="#t47">47</a></span><span class="t">            <span class="fst">f&quot;</span><span class="fst">(</span><span class="op">{</span><span class="nam">len</span><span class="op">(</span><span class="nam">known</span><span class="op">)</span><span class="op">}</span><span class="fst"> already assessed earlier). Assessing ...\n</span><span class="fst">&quot;</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run run2"><span class="n"><a id="t48" href="#t48">48</a></span><span class="t">        <span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t49" href="#t49">49</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t50" href="#t50">50</a></span><span class="t">        <span class="nam">new_jobs</span> <span class="op">=</span> <span class="key">await</span> <span class="nam">match_jobs</span><span class="op">(</span><span class="nam">profile</span><span class="op">,</span> <span class="nam">preferences</span><span class="op">,</span> <span class="nam">to_assess</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t51" href="#t51">51</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t52" href="#t52">52</a></span><span class="t">    <span class="nam">save_jobs</span><span class="op">(</span><span class="nam">new_jobs</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t53" href="#t53">53</a></span><span class="t">    <span class="nam">scored_jobs</span> <span class="op">=</span> <span class="nam">sorted</span><span class="op">(</span><span class="op">[</span><span class="op">*</span><span class="nam">new_jobs</span><span class="op">,</span> <span class="op">*</span><span class="nam">known</span><span class="op">.</span><span class="nam">values</span><span class="op">(</span><span class="op">)</span><span class="op">]</span><span class="op">,</span> <span class="nam">key</span><span class="op">=</span><span class="key">lambda</span> <span class="nam">s</span><span class="op">:</span> <span class="nam">s</span><span class="op">.</span><span class="nam">match</span><span class="op">.</span><span class="nam">score</span><span class="op">,</span> <span class="nam">reverse</span><span class="op">=</span><span class="key">True</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t54" href="#t54">54</a></span><span class="t">    <span class="nam">new_ids</span> <span class="op">=</span> <span class="op">{</span><span class="nam">scored</span><span class="op">.</span><span class="nam">job</span><span class="op">.</span><span class="nam">id</span> <span class="key">for</span> <span class="nam">scored</span> <span class="key">in</span> <span class="nam">new_jobs</span><span class="op">}</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t55" href="#t55">55</a></span><span class="t">    <span class="nam">report_path</span> <span class="op">=</span> <span class="nam">save_search_report</span><span class="op">(</span><span class="nam">scored_jobs</span><span class="op">,</span> <span class="nam">new_ids</span><span class="op">,</span> <span class="nam">search</span><span class="op">.</span><span class="nam">strategy</span><span class="op">,</span> <span class="nam">preferences</span><span class="op">)</span> <span class="key">if</span> <span class="nam">scored_jobs</span> <span class="key">else</span> <span class="key">None</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t56" href="#t56">56</a></span><span class="t">    <span class="key">return</span> <span class="nam">SearchOutcome</span><span class="op">(</span><span class="nam">scored_jobs</span><span class="op">,</span> <span class="nam">new_ids</span><span class="op">,</span> <span class="nam">search</span><span class="op">.</span><span class="nam">strategy</span><span class="op">,</span> <span class="nam">len</span><span class="op">(</span><span class="nam">to_assess</span><span class="op">)</span> <span class="op">-</span> <span class="nam">len</span><span class="op">(</span><span class="nam">new_jobs</span><span class="op">)</span><span class="op">,</span> <span class="nam">report_path</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+</main>
+<footer>
+    <div class="content">
+        <p>
+            <a class="nav" href="z_77571efe2a1b7f98_profile_py.html">&#xab; prev</a> &nbsp; &nbsp;
+            <a class="nav" href="index.html">&Hat; index</a> &nbsp; &nbsp;
+            <a class="nav" href="z_77571efe2a1b7f98_storage_py.html">&#xbb; next</a>
+            &nbsp; &nbsp; &nbsp;
+            <a class="nav" href="https://coverage.readthedocs.io/en/7.17.5">coverage.py v7.17.5</a>,
+            created at 2026-12-02 17:17 +0000
+        </p>
+    </div>
+</footer>
+</body>
+</html>
